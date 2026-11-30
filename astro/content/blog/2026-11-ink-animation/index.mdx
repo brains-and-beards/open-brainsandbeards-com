@@ -348,8 +348,8 @@ half4 main(float2 xy) {
 	float arrivalTime = islandArrival(xy);
 	
 	// Start: arrivalTime, End: arrivalTime + fadeDuration
-	half alpha = paperColor.a * smoothstep(arrivalTime, 
-										   arrivalTime + fadeDuration, time);
+	half alpha = paperColor.a * (1.0 - smoothstep(arrivalTime,
+												arrivalTime + fadeDuration, time));
 
 	return half4(paperColor.rgb * alpha, alpha);
 }
