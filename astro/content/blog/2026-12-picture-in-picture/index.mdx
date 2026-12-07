@@ -1,0 +1,86 @@
+---
+path: '/blog/2026-picture-in-picture'
+date: '2026-12-07T12:20:00.000Z'
+title: 'The instructions were clear'
+image: main.png
+author: Marek Waligórski
+---
+
+import VideoComparison from '../../../components/blog/VideoComparison.astro'
+import ImageComparison from '../../../components/blog/ImageComparison.astro'
+import locationInstructions from './location-access.png'
+import finalVideo from './final.mp4'
+
+You install a new app. It doesn't take long until it begins to ask you for permissions. Hey, can we track you? Please enable location services. How about camera access? Also, we'd like to send you some push notifications. We hope you don't mind?
+
+If you're a developer, it's pretty easy to say things like "oh, but that's great because the users finally have control of their security!" -- and yeah, it's actually pretty nice of Apple (and Google too, increasingly) to be so caring and protective of our privacy and not giving all permissions to our apps right away. 
+
+But let's face it: as an end user who just wants to try an app out quickly, it's not hard to think "Well, screw you, app!" and deny one permission too many. When you realize that you actually _must_ scan a QR code to continue, or that you _can't_ find nearby attractions if the app doesn't know where you are, it's already too late.
+
+Of course, as developers, we can just show the users right away what they need to do!
+
+<ImageComparison images={[
+  { src: locationInstructions, label: 'Some simple instructions' },
+]} />
+
+Now the only thing you have to do in order to restore these permissions is to close the app, click "Settings"... forget where you were supposed to tap next... go back to the app and read the instructions... open the settings again... search for the the permission name... oh look, someone texted me! Gotta write back.
+
+### The Trick
+
+While there's not much we can do to simplify Apple's permissions system, there's One Cool Trick™ that can definitely make the user's journey smoother: **keep the instructions visible at all times**!
+
+Apple comes here as both useful and annoying: while it is possible to keep displaying a Picture-in-Picture over other apps, this functionality is restricted to video formats. For smaller screens, like iPhones, a full-screen recording might be inconvenient to show in a tiny window. However, simple, static information should be readable enough for the user to complete it without going back to our app. The only downside is that we still have to convert it to a video (e.g. by recording screen for 1 second or so) to make this work:
+
+<VideoComparison
+  videos={[{ src: finalVideo, label: 'Sample instructions inside PiP' }]}
+/>
+
+Et voilà! No more confusion on the user's side!
+
+The code part is actually pretty easy and simply includes embedding a video (which can be done by both `react-native-video` or `expo-video`), and supplying a few props:
+
+``` tsx
+import React from 'react';
+import Video, { VideoRef } from 'react-native-video';
+import { View, Button, Linking } from 'react-native';
+
+export default function VideoScreen() {
+	const videoRef = React.useRef<VideoRef>(null);
+
+	return (
+	  <View style={{ flex: 1 }}>
+		<Video
+		  ref={videoRef}
+		  source={{ uri: require('./assets/location-ios.mp4') }}
+		  style={{ width: '100%', height: 200 }}
+		  ignoreSilentSwitch="ignore"
+		  playInBackground
+		  playWhenInactive
+		  enterPictureInPictureOnLeave
+		/>
+		
+		<Button
+		  title="Open Settings"
+		  onPress={() => {
+		    videoRef.current?.enterPictureInPicture();
+		    Linking.openSettings();
+		  }}
+		/>
+	  </View>
+	);
+}
+```
+
+If you want to hide the video from the original app and only display it in PiP mode, you can shrink it to 1 pixel by swapping the `style` prop for something like `width: 1, height: 1`. Note that you must not use `display: 'none'` here as iOS will not show a truly hidden video as Picture-in-Picture.
+
+#### Any thoughts?
+
+In the next part of this blogpost, we'll showcase a library we're currently working on, which automates this kind of process, so that help instructions can be recorded as well as displayed easily when requesting a permission.
+
+What do you think about this way of instructing users? Share your thoughts in an email!
+
+
+
+
+
+
