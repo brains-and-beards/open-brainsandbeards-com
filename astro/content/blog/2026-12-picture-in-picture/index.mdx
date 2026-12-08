@@ -10,6 +10,7 @@ import VideoComparison from '../../../components/blog/VideoComparison.astro'
 import ImageComparison from '../../../components/blog/ImageComparison.astro'
 import locationInstructions from './location-access.png'
 import finalVideo from './final.mp4'
+import duolingo from './duolingo.png'
 
 You install a new app. It doesn't take long until it begins to ask you for permissions. Hey, can we track you? Please enable location services. How about camera access? Also, we'd like to send you some push notifications. We hope you don't mind?
 
@@ -81,13 +82,17 @@ However, permissions aren't the only reason we send users on a little adventure 
 
 Take widgets, for instance. Duolingo encourages learners to add its widget to the home screen and keep an eye on their streak. However, to get it there means you have to leave the app and [follow a few steps](https://blog.duolingo.com/widget-feature/) in the system interface.
 
+<ImageComparison images={[
+  { src: duolingo, label: 'Adding a Duolingo widget' },
+]} />
+
 This is another great candidate for PiP instructions: keep a short walkthrough floating above the Home Screen while the user adds the widget. They can follow along at their own pace, without having to memorize the whole sequence before leaving the app.
 
 So the bottom line is -- whenever a task takes the user outside your app, it's worth asking: _could the instructions come with them?_
 
 ### More to come
 
-In the next part of this blogpost, we'll showcase a library we're currently working on, which automates this kind of process, so that help instructions can be recorded as well as displayed easily when requesting a permission.
+In the next part of this blogpost, we'll showcase a library we're currently working on, which automates this kind of process, so that help instructions can be recorded as well as displayed easily when requesting a permission. Stay tuned!
 
 What do you think about this way of instructing users? Share your thoughts in an [email](mailto:smile@brainsandbeards.com)!
 
