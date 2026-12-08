@@ -73,11 +73,23 @@ export default function VideoScreen() {
 
 If you want to hide the video from the original app and only display it in PiP mode, you can shrink it to 1 pixel by swapping the `style` prop for something like `width: 1, height: 1`. Note that you must not use `display: 'none'` here as iOS will not show a truly hidden video as Picture-in-Picture.
 
-#### Any thoughts?
+### Beyond permissions
+
+The same idea could help someone [turn notifications back on](https://support.apple.com/en-us/120681), or restore [camera or microphone access](https://support.apple.com/en-asia/guide/iphone/iph6e7d349d1/ios) after previously declining it. Each task needs different instructions, but the problem is familiar: the explanation lives in our app, while the buttons the user needs are somewhere else.
+
+However, permissions aren't the only reason we send users on a little adventure outside our app.
+
+Take widgets, for instance. Duolingo encourages learners to add its widget to the home screen and keep an eye on their streak. However, to get it there means you have to leave the app and [follow a few steps](https://blog.duolingo.com/widget-feature/) in the system interface.
+
+This is another great candidate for PiP instructions: keep a short walkthrough floating above the Home Screen while the user adds the widget. They can follow along at their own pace, without having to memorize the whole sequence before leaving the app.
+
+So the bottom line is -- whenever a task takes the user outside your app, it's worth asking: _could the instructions come with them?_
+
+### More to come
 
 In the next part of this blogpost, we'll showcase a library we're currently working on, which automates this kind of process, so that help instructions can be recorded as well as displayed easily when requesting a permission.
 
-What do you think about this way of instructing users? Share your thoughts in an email!
+What do you think about this way of instructing users? Share your thoughts in an [email](mailto:smile@brainsandbeards.com)!
 
 
 
