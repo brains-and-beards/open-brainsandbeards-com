@@ -10,7 +10,7 @@ import VideoComparison from '../../../components/blog/VideoComparison.astro'
 import ImageComparison from '../../../components/blog/ImageComparison.astro'
 import locationInstructions from './location-access.png'
 import finalVideo from './final.mp4'
-import duolingo from './duolingo.png'
+import googleMapsWidget from './google-maps-widget.gif'
 
 You install a new app. It doesn't take long until it begins to ask you for permissions. Hey, can we track you? Please enable location services. How about camera access? Also, we'd like to send you some push notifications. We hope you don't mind?
 
@@ -26,7 +26,7 @@ Of course, as developers, we can just show the users right away what they need t
 
 Now the only thing you have to do in order to restore these permissions is to close the app, click "Settings"... forget where you were supposed to tap next... go back to the app and read the instructions... open the settings again... search for the the permission name... oh look, someone texted me! Gotta write back.
 
-### The Trick
+#### The Trick
 
 While there's not much we can do to simplify Apple's permissions system, there's One Cool Trick™ that can definitely make the user's journey smoother: **keep the instructions visible at all times**!
 
@@ -74,28 +74,25 @@ export default function VideoScreen() {
 
 If you want to hide the video from the original app and only display it in PiP mode, you can shrink it to 1 pixel by swapping the `style` prop for something like `width: 1, height: 1`. Note that you must not use `display: 'none'` here as iOS will not show a truly hidden video as Picture-in-Picture.
 
-### Beyond permissions
+#### Beyond permissions
 
 The same idea could help someone [turn notifications back on](https://support.apple.com/en-us/120681), or restore [camera or microphone access](https://support.apple.com/en-asia/guide/iphone/iph6e7d349d1/ios) after previously declining it. Each task needs different instructions, but the problem is familiar: the explanation lives in our app, while the buttons the user needs are somewhere else.
 
 However, permissions aren't the only reason we send users on a little adventure outside our app.
 
-Take widgets, for instance. Duolingo encourages learners to add its widget to the home screen and keep an eye on their streak. However, to get it there means you have to leave the app and [follow a few steps](https://blog.duolingo.com/widget-feature/) in the system interface.
+Take widgets. For instance, Google Maps lets you check nearby traffic from your Home Screen. This can come in handy when you're about to leave for work — but first, you have to get the widget there. That means leaving the app and [following a few steps in the system interface](https://support.google.com/maps/answer/144349?co=GENIE.Platform%3DiOS&hl=en).
 
 <ImageComparison images={[
-  { src: duolingo, label: 'Adding a Duolingo widget' },
+  { src: googleMapsWidget, label: 'Adding a Google Maps <a href="https://blog.google/products-and-platforms/products/maps/widgets-dark-mode-3-updates-google-maps-ios" target="_blank">widget</a> to the Home Screen [2021]' },
 ]} />
 
-This is another great candidate for PiP instructions: keep a short walkthrough floating above the Home Screen while the user adds the widget. They can follow along at their own pace, without having to memorize the whole sequence before leaving the app.
+Imagine a short PiP tutorial guiding you through that setup: touch and hold the Home Screen, open the widget picker, find Google Maps, and choose a widget. The instructions could stay visible while you follow along, without another round of "wait, what was I supposed to tap?"
 
-So the bottom line is -- whenever a task takes the user outside your app, it's worth asking: _could the instructions come with them?_
+#### Bottom line
 
-### More to come
+Whenever a task takes the user outside your app, it might be worth asking yourself: _could the instructions come with them?_
 
-In the next part of this blogpost, we'll showcase a library we're currently working on, which automates this kind of process, so that help instructions can be recorded as well as displayed easily when requesting a permission. Stay tuned!
-
-What do you think about this way of instructing users? Share your thoughts in an [email](mailto:smile@brainsandbeards.com)!
-
+In the next part of this blogpost, we'll showcase a **library** we're currently working on, which automates this kind of process, so that help instructions can be recorded as well as displayed easily when requesting a permission. Stay tuned!
 
 
 
