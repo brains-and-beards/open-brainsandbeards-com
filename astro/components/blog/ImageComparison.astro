@@ -12,8 +12,8 @@ const { images } = Astro.props
 <div class:list={['image-comparison', { 'single-image': images.length === 1 }]}>
   {images.map(({ src, label }) => (
     <figure>
-      <Image src={src} alt={label} loading="lazy" />
-      <figcaption>{label}</figcaption>
+      <Image src={src} alt={label.replace(/<[^>]*>/g, '')} loading="lazy" />
+      <figcaption set:html={label} />
     </figure>
   ))}
 </div>
