@@ -1,7 +1,7 @@
 ---
 path: '/blog/2026-picture-in-picture'
 date: '2026-12-07T12:20:00.000Z'
-title: 'The instructions were clear'
+title: 'Instructions-in-Picture: The show must go on'
 image: main.png
 author: Marek Waligórski
 ---
@@ -14,9 +14,11 @@ import googleMapsWidget from './google-maps-widget.gif'
 
 You install a new app. It doesn't take long until it begins to ask you for permissions. Hey, can we track you? Please enable location services. How about camera access? Also, we'd like to send you some push notifications. We hope you don't mind?
 
-If you're a developer, it's pretty easy to say things like "oh, but that's great because the users finally have control of their security!" -- and yeah, it's actually pretty nice of Apple (and Google too, increasingly) to be so caring and protective of our privacy and not giving all permissions to our apps right away. 
+It's actually pretty nice of Apple (and Google too, increasingly) to be so caring and protective of our privacy and not giving all permissions to our apps right away. 
 
-But let's face it: as an end user who just wants to try an app out quickly, it's not hard to think "Well, screw you, app!" and deny one permission too many. When you realize that you actually _must_ scan a QR code to continue, or that you _can't_ find nearby attractions if the app doesn't know where you are, it's already too late.
+Let's face it, though: as an end user who just wants to try an app out quickly, it's not hard to think "Well, screw you, app!" and deny one permission too many. When you realize that you actually _must_ scan a QR code to continue, or that you _can't_ find nearby attractions if the app doesn't know where you are, it's already too late.
+
+#### The rollback
 
 Of course, as developers, we can just show the users right away what they need to do!
 
@@ -24,13 +26,17 @@ Of course, as developers, we can just show the users right away what they need t
   { src: locationInstructions, label: 'Some simple instructions' },
 ]} />
 
-Now the only thing you have to do in order to restore these permissions is to close the app, click "Settings"... forget where you were supposed to tap next... go back to the app and read the instructions... open the settings again... search for the the permission name... oh look, someone texted me! Gotta write back.
+Now the only thing you have to do in order to restore these permissions is to close the app, click "Settings", then "Privacy"... What was it I was supposed to do next?
+
+The instructions can look great in your app, but no matter how detailed and well-designed they are, the main problem is that **they are not displayed when the user needs them the most**.
 
 #### The Trick
 
-While there's not much we can do to simplify Apple's permissions system, there's One Cool Trick™ that can definitely make the user's journey smoother: **keep the instructions visible at all times**!
+... is pretty simple: just **keep the instructions visible at all times**!
 
-Apple comes here as both useful and annoying: while it is possible to keep displaying a Picture-in-Picture over other apps, this functionality is restricted to video formats. For smaller screens, like iPhones, a full-screen recording might be inconvenient to show in a tiny window. However, simple, static information should be readable enough for the user to complete it without going back to our app. The only downside is that we still have to convert it to a video (e.g. by recording screen for 1 second or so) to make this work:
+A great feature in most modern mobile operating systems is the ability to display a small window on top of other apps. Apple and Android call this mode **"Picture-in-Picture"** (PiP). By leveraging this functionality, we can let the user follow our instructions while navigating through the system settings or other apps.
+
+However, both Android and iOS happen to be useful and annoying at the same time: while it is possible to keep displaying a Picture-in-Picture over other apps, this feature is restricted to video formats only. For smaller screens, like iPhones, a full-screen recording might be inconvenient to show in a tiny window. However, simple, static information is usually readable enough for the user to complete it without going back to our app. The only downside is that we still have to convert it to a video (e.g. by recording screen for 1 second or so) to make this work. This is what the final effect looks like:
 
 <VideoComparison
   videos={[{ src: finalVideo, label: 'Sample instructions inside PiP' }]}
@@ -88,9 +94,11 @@ Take widgets. For instance, Google Maps lets you check nearby traffic from your 
 
 Imagine if this video tutorial appeared as PiP tutorial to guide you through that setup. The instructions could stay visible while you follow along, allowing you to open the widget picker and choose the right Google Maps widget without another round of "wait, what was I supposed to tap?"
 
-#### Bottom line
+#### Conclusion
 
-Whenever a task takes the user outside your app, it might be worth asking yourself: _could the instructions come with them?_
+Twenty years ago almost everyone knew all their friends' phone numbers by heart. Today, it's hard to remember a code you have to copy from an SMS. With our focus spans being shorter than ever, it's no wonder that users often get lost when asked to perform a task outside of their routine.
+
+So, whenever a user needs to leave your app, it's worth asking yourself: _could the instructions come with them?_
 
 In the next part of this blogpost, we'll showcase a **library** we're currently working on, which automates this kind of process, so that help instructions can be recorded as well as displayed easily when requesting a permission. Stay tuned!
 
