@@ -14,7 +14,7 @@ const { videos, autoplay = false, loop = true } = Astro.props
   {videos.map(({ src, label }) => (
     <figure>
       <VideoPlayer src={src} label={label} autoplay={autoplay} loop={loop} client:load />
-      <figcaption>{label}</figcaption>
+      <figcaption set:html={label} />
     </figure>
   ))}
 </div>
