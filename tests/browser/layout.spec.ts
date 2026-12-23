@@ -81,9 +81,11 @@ async function noOverflow(page: Page) {
   )
 }
 
-async function open(page: Page, path: string) {
+async function open(page: Page, path: string, destination?: RegExp) {
   const response = await page.goto(path, { waitUntil: 'domcontentloaded' })
   expect(response?.ok()).toBe(true)
+  // Static builds use a redirect document; its fonts can resolve during navigation.
+  if (destination) await page.waitForURL(destination, { waitUntil: 'domcontentloaded' })
   await page.evaluate(() => document.fonts.ready)
 }
 
@@ -171,7 +173,7 @@ test('home hero and services preserve their responsive composition', async ({ pa
 })
 
 test('projects redirect and cards preserve image and copy layouts', async ({ page }) => {
-  await open(page, '/projects/')
+  await open(page, '/projects/', /\/#projects$/)
   await expect(page).toHaveURL(/\/#projects$/)
   const mobile = page.viewportSize()!.width <= 690
   const featured = page.locator('.project-card--featured')
