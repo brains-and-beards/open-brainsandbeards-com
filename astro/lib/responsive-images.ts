@@ -72,13 +72,14 @@ export const imagePresets = {
       '(max-width: 690px) calc(100vw - 128px), (max-width: 1199px) calc(50vw - 42px), 280px'
   },
   'blog-list-card': {
-    maxWidth: 974,
+    maxWidth: 600,
     sizes: () =>
-      '(max-width: 690px) calc(100vw - 130px), (max-width: 1199px) min(calc(100vw - 50px), 974px), 280px'
+      '(max-width: 690px) min(calc(100vw - 40px), 600px), (max-width: 1199px) min(calc(100vw - 50px), 600px), 280px'
   },
   'blog-featured': {
-    maxWidth: 757,
-    sizes: () => '(max-width: 1199px) min(calc(50vw - 20px), 492px), 757px'
+    maxWidth: 984,
+    sizes: () =>
+      '(max-width: 1199px) min(calc(100vw - 40px), 600px), 757px'
   },
   article: {
     maxWidth: 1600,
