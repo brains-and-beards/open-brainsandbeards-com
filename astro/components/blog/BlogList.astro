@@ -9,7 +9,6 @@ import buildingTeams from '../../assets/images/building-teams.png'
 import BlogCard from './BlogCard.astro'
 import BlogAuthor from './BlogAuthor.astro'
 import ContactForm from '../forms/ContactForm.astro'
-import ImagePriority from '../ui/ImagePriority.astro'
 
 interface Props {
   posts: CollectionEntry<'blog'>[]
@@ -93,9 +92,10 @@ const lastPageLink = Math.min(firstPageLink + 4, totalPages)
                     src={firstPost.data.image}
                     alt={`Miniature for post titled "${firstPost.data.title}"`}
                     width={672}
+                    loading="eager"
+                    fetchpriority="high"
                   />
                 )}
-                {firstPost.data.image && <ImagePriority media="(min-width: 691px)" />}
                 <div class="blurb">
                   <h3>{firstPost.data.title}</h3>
                   <BlogAuthor author={firstPost.data.author} firstPost />
@@ -105,8 +105,8 @@ const lastPageLink = Math.min(firstPageLink + 4, totalPages)
           </article>
         )}
         <div id="posts-list">
-          {pagePosts.map((post: CollectionEntry<'blog'>, index: number) => (
-            <BlogCard post={post} priorityOnMobile={index === 0} listing />
+          {pagePosts.map((post: CollectionEntry<'blog'>) => (
+            <BlogCard post={post} listing />
           ))}
         </div>
       </div>
