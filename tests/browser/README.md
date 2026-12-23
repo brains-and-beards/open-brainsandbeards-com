@@ -26,3 +26,23 @@ as they settle so tests catch interactions before the delayed loop reset.
 Image tests cover source selection on the homepage and subpages, source resolution
 limits, retina phones, loading priorities, and blog image alignment. Run just these
 checks with `npm test -- responsive-images`.
+
+Layout checks cover the homepage, projects section and redirect, case study,
+About page, blog listing, and a rich-content blog article. They check responsive
+columns, image/text order, containment, spacing, reading widths, navigation,
+footer, typography, and key colours. Run them with:
+
+```sh
+npm test -- layout.spec.ts
+```
+
+These are geometry and CSS assertions, without content-sensitive screenshot
+baselines. They inspect the rendered cards rather than fixing blog titles, team
+size, related-post identities, row counts, or page heights. Blog images and authors
+remain optional. A stable existing article exercises rich content independently
+of whichever post is newest. Narrow and tablet widths are additionally checked
+in desktop Chrome. Story tests derive pagination expectations from the rendered
+archive and verify unique IDs across pages rather than a fixed story total.
+
+On macOS, request escalated execution before running browser tests through Codex,
+as required by `AGENTS.md`.

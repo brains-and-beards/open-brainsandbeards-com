@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test'
+import { type Page, expect, test } from '@playwright/test'
 
 async function waitForStoryHydration(page: Page) {
   await expect(page.locator('.stories-list astro-island').first()).not.toHaveAttribute('ssr')
@@ -10,10 +10,9 @@ test('stories archive expands with the keyboard and fits the viewport', async ({
   await page.goto('/stories/')
   await page.evaluate(() => document.fonts.ready)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Stories worth a small pause')
-  await expect(page.locator('.stories-entry')).toHaveCount(9)
+  await expect(page.locator('.stories-entry').first()).toBeVisible()
   const featured = page.locator('.stories-latest')
-  await expect(featured.locator('.stories-body')).toContainText('Good software takes work.')
-  await expect(featured.locator('.stories-body p')).toHaveCount(3)
+  await expect(featured.locator('.stories-body')).toHaveText(/\S/)
   const featuredId = await featured.getAttribute('id')
   const archiveIds = await page
     .locator('.stories-entry')
@@ -54,7 +53,14 @@ test('stories archive expands with the keyboard and fits the viewport', async ({
 
   const feed = await page.request.get('/stories/feed.xml')
   expect(feed.ok()).toBeTruthy()
-  expect(await feed.text()).toContain('The feature we decided not to build')
+  const feedTitles = await page.evaluate(
+    xml =>
+      Array.from(
+        new DOMParser().parseFromString(xml, 'text/xml').querySelectorAll('item > title')
+      ).map(title => title.textContent),
+    await feed.text()
+  )
+  expect(feedTitles).toContain(await page.locator('#latest-story-title').textContent())
 })
 
 test('stories pagination opens the first older story and supports direct visits', async ({
@@ -66,20 +72,27 @@ test('stories pagination opens the first older story and supports direct visits'
   const firstPageIds = await page
     .locator('.stories-latest, .stories-entry')
     .evaluateAll(entries => entries.map(entry => entry.id))
+  const pageNumbers = await page.locator('.stories-pagination').evaluate(element =>
+    Array.from(element.querySelectorAll('a, [aria-current="page"]'))
+      .map(link => Number(link.textContent?.trim()))
+      .filter(Number.isFinite)
+  )
+  const lastPage = Math.max(...pageNumbers)
 
   await page.getByRole('link', { name: 'Next →' }).click()
   await expect(page).toHaveURL(/\/stories\/2\/?$/)
   await expect(page.locator('.stories-latest')).toHaveCount(0)
-  await expect(page.locator('.stories-entry')).toHaveCount(7)
+  await expect(page.locator('.stories-entry').first()).toBeVisible()
   await expect(page.locator('.stories-entry[open]')).toHaveCount(1)
   await expect(page.locator('.stories-entry').first()).toHaveAttribute('open', '')
   await expect(page.locator('[aria-current="page"]')).toHaveText('2')
-  await expect(page.getByRole('button', { name: 'Next →' })).toBeDisabled()
+  if (lastPage === 2) await expect(page.getByRole('button', { name: 'Next →' })).toBeDisabled()
+  else await expect(page.getByRole('link', { name: 'Next →' })).toBeVisible()
   const olderIds = await page
     .locator('.stories-entry')
     .evaluateAll(entries => entries.map(entry => entry.id))
   expect(olderIds.every(id => !firstPageIds.includes(id))).toBeTruthy()
-  expect(new Set([...firstPageIds, ...olderIds]).size).toBe(17)
+  expect(new Set([...firstPageIds, ...olderIds]).size).toBe(firstPageIds.length + olderIds.length)
 
   await page.reload()
   await waitForStoryHydration(page)
@@ -90,7 +103,7 @@ test('stories pagination opens the first older story and supports direct visits'
   await page.getByRole('link', { name: '← Previous' }).click()
   await expect(page).toHaveURL(/\/stories\/$/)
   await expect(page.locator('.stories-latest')).toBeVisible()
-  await expect(page.locator('.stories-entry')).toHaveCount(9)
+  await expect(page.locator('.stories-entry')).toHaveCount(firstPageIds.length - 1)
   await expect(page.locator('.stories-entry[open]')).toHaveCount(0)
   await page.getByRole('link', { name: 'Page 2', exact: true }).click()
   await expect(page.locator('.stories-entry').first()).toHaveAttribute('open', '')
