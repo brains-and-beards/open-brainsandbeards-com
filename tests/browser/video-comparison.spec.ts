@@ -51,9 +51,14 @@ test('autoplay comparisons play in view and pause outside the viewport', async (
     .toBe(true)
 
   // A manual pause remains in effect while the video stays visible.
-  await videos.first().evaluate(video => video.pause())
-  await page.evaluate(() => window.dispatchEvent(new Event('test:repeat-intersection')))
-  expect(await videos.first().evaluate(video => video.paused)).toBe(true)
+  expect(
+    await videos.first().evaluate(video => {
+      // Keep native media and visibility events from interleaving with this check.
+      video.pause()
+      window.dispatchEvent(new Event('test:repeat-intersection'))
+      return video.paused
+    })
+  ).toBe(true)
   await expect(videos.first()).toHaveAttribute('controls', '')
   await expect(page.locator('.video-comparison').last().locator('video')).not.toHaveAttribute(
     'loop'
