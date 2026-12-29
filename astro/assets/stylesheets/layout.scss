@@ -193,11 +193,6 @@ section {
   p.sub2 {
     margin-bottom: 0;
   }
-
-  > .center:not(.hero-right-col) {
-    max-width: var(--text-column-max-width);
-    margin-inline: auto;
-  }
 }
 
 .our-story-header {

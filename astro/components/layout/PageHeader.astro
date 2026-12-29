@@ -48,8 +48,15 @@ const { title, subtitle, image, imageAlt = '', columns = false } = Astro.props
   </div>
 ) : (
   <div class="center">
-    <h1>{title}</h1>
-    {subtitle && <p class="sub2">{subtitle}</p>}
+    <h1 class="header-copy">{title}</h1>
+    {subtitle && <p class="sub2 header-copy">{subtitle}</p>}
     <slot name="subtitle" />
   </div>
 )}
+
+<style>
+  .header-copy {
+    max-width: var(--text-column-max-width);
+    margin-inline: auto;
+  }
+</style>
