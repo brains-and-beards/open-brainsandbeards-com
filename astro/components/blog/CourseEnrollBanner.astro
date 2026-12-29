@@ -27,7 +27,7 @@ import ConvertKitForm from '../interactive/ConvertKitForm.astro'
         Enroll directly below or learn more on{' '}
         <a href="https://brains-beards.ck.page/maintainable-react-native">a dedicated page</a>.
       </p>
-      <div class="narrow-column">
+      <div class="newsletter-form">
         <div class="center">
           <ConvertKitForm />
         </div>
@@ -43,3 +43,18 @@ import ConvertKitForm from '../interactive/ConvertKitForm.astro'
     />
   </div>
 </section>
+
+<style lang="scss">
+  @use '../../assets/stylesheets/mixins' as *;
+
+  .newsletter-form {
+    @include tablet-version {
+      padding-inline: 30px;
+    }
+
+    @include desktop-version {
+      width: 65%;
+      margin-inline: auto;
+    }
+  }
+</style>
