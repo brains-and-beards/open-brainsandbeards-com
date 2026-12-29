@@ -327,6 +327,29 @@ test('blog article contains rich content and lays out whichever related posts ar
   await noOverflow(page)
 })
 
+test('related stories align with the article across mobile and tablet breakpoints', async ({
+  page
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'Extra widths only need one browser project')
+  for (const width of [320, 390, 690, 691, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 1000 })
+    await open(page, '/blog/component-testing-with-graphql/')
+    const article = await box(page.locator('.blog-body > .narrow-column'))
+    const related = page.locator('.related-stories-container')
+    const bounds = await box(related)
+    expect(Math.abs(bounds.x - article.x), `left edges align at ${width}px`).toBeLessThanOrEqual(
+      tolerance
+    )
+    expect(Math.abs(bounds.width - article.width), `widths match at ${width}px`).toBeLessThanOrEqual(
+      tolerance
+    )
+    const cards = related.locator('.blogpost-preview')
+    await columns(cards, width <= 690 ? 1 : 2)
+    await contained(related, cards)
+    await noOverflow(page)
+  }
+})
+
 test('main layouts stay within narrow and tablet viewports', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'Extra widths only need one browser project')
   for (const width of [320, 768, 1024]) {

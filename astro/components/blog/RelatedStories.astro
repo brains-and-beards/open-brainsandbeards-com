@@ -19,7 +19,7 @@ const relatedPosts =
 ---
 
 {relatedPosts.length > 0 && (
-  <div class="narrow-column">
+  <div class="related-stories-container">
     <section class="related-stories">
       <h3>More Brains and Beards stories</h3>
       <div class="more-stories">
@@ -30,3 +30,23 @@ const relatedPosts =
     </section>
   </div>
 )}
+
+<style lang="scss">
+  @use '../../assets/stylesheets/mixins' as *;
+
+  .related-stories-container {
+    width: calc(100% - 60px);
+    max-width: var(--text-column-max-width);
+    margin-inline: auto;
+
+    @include mobile-version {
+      width: calc(100% - 48px);
+    }
+  }
+
+  .related-stories {
+    @include desktop-version {
+      margin-block: 20px;
+    }
+  }
+</style>
