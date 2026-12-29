@@ -160,6 +160,12 @@ test('home hero and services preserve their responsive composition', async ({ pa
     below(await box(image), await box(copy.locator('.about-us').first()))
     below(await box(copy.locator('.about-us').last()), await box(copy.locator('.hero-action')))
   } else {
+    const artworkColumn = hero.locator('.hero-right-col')
+    const artworkBounds = await box(artworkColumn)
+    const headerBounds = await box(hero.locator('.header .header'))
+    expect(artworkBounds.width, 'hero artwork must leave room for the text column').toBeLessThanOrEqual(
+      headerBounds.width * 0.6 + tolerance
+    )
     // The artwork intentionally extends into the column's padding.
     beside(await box(copy.locator('.about-us').first()), await box(image))
   }
@@ -210,7 +216,7 @@ test('case study keeps a centred reading column and contained testimonials', asy
   expect(
     Math.abs(paragraph.x + paragraph.width / 2 - bounds.x - bounds.width / 2)
   ).toBeLessThanOrEqual(tolerance)
-  expect(paragraph.width).toBeLessThanOrEqual(600 + tolerance)
+  expect(paragraph.width).toBeLessThanOrEqual(800 + tolerance)
 
   for (const testimonial of await article.locator('.testimonial').all()) {
     const portrait = testimonial.locator('.photo img')
@@ -323,7 +329,7 @@ test('blog article contains rich content and lays out whichever related posts ar
 
 test('main layouts stay within narrow and tablet viewports', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'Extra widths only need one browser project')
-  for (const width of [320, 768]) {
+  for (const width of [320, 768, 1024]) {
     await page.setViewportSize({ width, height: 1000 })
     for (const path of [
       '/',

@@ -1,6 +1,10 @@
 @use './colors' as *;
 @use './mixins' as *;
 
+:root {
+  --text-column-max-width: 800px;
+}
+
 * {
   box-sizing: border-box;
   // border: 1px solid red !important;
@@ -189,6 +193,11 @@ section {
   p.sub2 {
     margin-bottom: 0;
   }
+
+  > .center:not(.hero-right-col) {
+    max-width: var(--text-column-max-width);
+    margin-inline: auto;
+  }
 }
 
 .our-story-header {
@@ -270,13 +279,23 @@ section {
   margin-top: -40px;
 }
 
-.narrow-column {
-  @include desktop-version {
-    width: 65%;
-    max-width: 600px;
-    margin: auto;
-  }
+.narrow-column,
+.content.narrow-column {
+  width: calc(100% - 60px);
+  max-width: var(--text-column-max-width);
+  margin-inline: auto;
+  padding-inline: 0;
 
+  @include mobile-version {
+    width: calc(100% - 48px);
+  }
+}
+
+.content .narrow-column {
+  width: 100%;
+}
+
+.narrow-column {
   ul,
   ol {
     padding-left: 16px;

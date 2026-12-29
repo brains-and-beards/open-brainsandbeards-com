@@ -2,14 +2,6 @@
 @use './mixins' as *;
 @use './team';
 
-.narrow-column {
-  @include desktop-version {
-    width: 65%;
-    max-width: 800px;
-    margin: auto;
-  }
-}
-
 .one-third {
   display: flex;
   flex-direction: row;

@@ -56,8 +56,8 @@
   }
 
   > :not(.big-part-yellow):not(.testimonial) {
-    width: 65%;
-    max-width: 600px;
+    width: calc(100% - 60px);
+    max-width: var(--text-column-max-width);
     margin-left: auto;
     margin-right: auto;
 

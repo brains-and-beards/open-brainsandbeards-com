@@ -58,7 +58,7 @@ h3.stories-subheading {
 }
 
 .stories-description {
-  max-width: 490px;
+  max-width: var(--text-column-max-width);
   font-size: 2px;
   line-height: 1.65;
   padding-bottom: 12px;
@@ -127,7 +127,7 @@ h3.stories-subheading {
 }
 
 .stories-body {
-  max-width: 640px;
+  max-width: var(--text-column-max-width);
   font-size: 17px;
   line-height: 1.8;
 
